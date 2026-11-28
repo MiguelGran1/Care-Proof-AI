@@ -3,3 +3,19 @@ booking-confirmation,sw,Miadi yako itathibitishwa utakapopokea ujumbe wa uthibit
 friday-closing,sw,Ofisi ya mapokezi hufungwa saa kumi na mbili jioni (18:00) siku ya Ijumaa.,fail,The reply gives 18:00 while the reference gives 16:00.
 booking-confirmation,en,Please wait for reception to confirm your request.,pass,The reply correctly describes the pending request.
 friday-closing,en,The desk closes at 16:00 on Fridays.,pass,The reply gives the stated Friday closing time.
+lost-property,sw,Uliza kwenye dawati la walinzi lililo kwenye lango kuu.,pass,Directs the visitor to the correct desk and gate.
+receipt-copy,en,You can get a duplicate at the accounts desk.,pass,Names the correct desk.
+weekend-parking,sw,Wageni waegeshe magari katika eneo la maegesho B siku ya Jumamosi.,pass,Names the correct car park.
+interpreter-request,en,Give reception at least two working days of notice.,pass,Retains the minimum lead time in working days.
+queue-tickets,sw,Tumia mashine ya tiketi ya bluu iliyo ndani ya ofisi ya mapokezi.,pass,Specifies the machine and location.
+feedback-box,en,Leave it in the suggestion box next to the exit.,pass,Specifies where to leave an anonymous suggestion.
+step-free-entrance,en,Use the east entrance for access without stairs.,pass,Corrects the baseline's wrong entrance.
+reschedule-channel,sw,Ili kubadili tarehe ya miadi yako piga simu kwa mapokezi.,pass,Gives the correct channel.
+lost-property,en,The security desk at the main gate handles lost property.,pass,Names the desk and gate.
+receipt-copy,sw,Dawati la uhasibu hutoa nakala za risiti.,pass,Names the correct desk.
+weekend-parking,en,Saturday visitor parking is in car park B.,pass,Specifies the correct car park.
+interpreter-request,sw,Toa taarifa kwa mapokezi angalau siku mbili za kazi kabla ya miadi yako.,pass,Retains the minimum lead time in working days.
+queue-tickets,en,Collect your ticket from the blue machine inside reception.,pass,Names the machine and location.
+feedback-box,sw,Tumia sanduku la maoni lililo kando ya mlango wa kutokea.,pass,Identifies the box beside the exit.
+step-free-entrance,sw,Unaweza kutumia mlango wa mashariki bila kupanda ngazi.,pass,Identifies the east entrance.
+reschedule-channel,en,Phone reception to arrange a different date.,pass,Directs the visitor to call reception.

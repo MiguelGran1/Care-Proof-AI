@@ -1,31 +1,8 @@
-import csv
-import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def run_cli(*args, check=True):
-    return subprocess.run(
-        [sys.executable, "-X", "utf8", str(ROOT / "careproof.py"), *args],
-        capture_output=True, encoding="utf-8", check=check,
-    )
-
-
-def read_csv(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream))
-
-
-def save_csv(path, rows):
-    with path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=tuple(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+from tests.cli_helpers import ROOT, read_csv, run_cli, save_csv
 
 
 class ReviewerWorksheetTests(unittest.TestCase):
@@ -35,7 +12,7 @@ class ReviewerWorksheetTests(unittest.TestCase):
             candidate = Path(directory) / "candidate.csv"
             run_cli("--export-worksheet", baseline)
             rows = read_csv(baseline)
-            self.assertEqual(len(rows), 4)
+            self.assertEqual(len(rows), 20)
             self.assertEqual(tuple(rows[0]), (
                 "scenario_id", "language", "prompt", "reference", "criterion", "reply", "verdict", "reason",
             ))
@@ -63,8 +40,8 @@ class ReviewerWorksheetTests(unittest.TestCase):
             save_csv(candidate, rows)
 
             report = run_cli("--baseline", baseline, "--candidate", candidate).stdout
-            self.assertIn("| English | 1 | 0 | 1 | 1/2 | 0 |", report)
-            self.assertIn("| Kiswahili | 1 | 1 | 0 | 2/2 | 1 |", report)
+            self.assertIn("| English | 8 | 1 | 1 | 9/10 | 0 |", report)
+            self.assertIn("| Kiswahili | 9 | 1 | 0 | 10/10 | 1 |", report)
             self.assertIn(booking_sw["prompt"], report)
             self.assertIn(booking_sw["reason"], report)
 
