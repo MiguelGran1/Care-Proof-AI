@@ -10,12 +10,27 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    name: Test on ${{ matrix.os }} with Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: "3.10"
+          - os: windows-latest
+            python: "3.12"
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Run comparison tests
-        run: python3 -m unittest discover -s tests -v
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test imports, worksheets, reports, and exit statuses
+        run: python -m unittest discover -s tests -v
       - name: Show the demo report
-        run: python3 careproof.py >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+        run: python careproof.py >> "$GITHUB_STEP_SUMMARY"

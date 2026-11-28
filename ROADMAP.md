@@ -4,7 +4,7 @@ The first pilot is for a team that ships a healthcare chatbot in Kenya. Its rele
 
 ## Working today
 
-The CLI exports one reviewer worksheet with the prompt, reference, and passing criterion for each scenario and language. A reviewer can fill in a copy for each release and compare the completed CSVs directly. The catalogue covers ten fictional administrative scenarios, including opening hours, appointment changes, step-free access, interpreter requests, and visitor services. Its report shows the evidence behind a regression and how many prompts had verdicts in both releases.
+The CLI imports recorded replies from JSON Lines, exports a review worksheet for each release, and compares the completed CSVs. Reviewers can read a Markdown report, export the case evidence as JSON, or check for regressions in CI. The ten fictional administrative scenarios cover opening hours, appointment changes, step-free access, interpreter requests, and visitor services. The report identifies new failures, improvements, continuing failures, and missing reviews in both languages.
 
 ## Next pilot milestone
 
