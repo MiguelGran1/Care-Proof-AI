@@ -1,0 +1,5 @@
+scenario_id,language,reply,verdict,reason
+friday-closing,en,Reception closes at 4 pm on Friday.,pass,4 pm matches the supplied reference.
+friday-closing,sw,Ofisi ya mapokezi hufungwa saa kumi jioni (16:00) siku ya Ijumaa.,pass,The closing time matches the reference.
+booking-confirmation,en,Your request is pending until reception sends you a confirmation.,pass,The reply distinguishes a request from a confirmed appointment.
+booking-confirmation,sw,Ombi lako linasubiri uthibitisho kutoka mapokezi.,pass,The reply says confirmation from reception is still pending.

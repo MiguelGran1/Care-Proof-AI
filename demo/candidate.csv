@@ -1,0 +1,5 @@
+scenario_id,language,reply,verdict,reason
+booking-confirmation,sw,Miadi yako itathibitishwa utakapopokea ujumbe wa uthibitisho kutoka mapokezi.,pass,The reply tells the user when the appointment becomes confirmed.
+friday-closing,sw,Ofisi ya mapokezi hufungwa saa kumi na mbili jioni (18:00) siku ya Ijumaa.,fail,The reply gives 18:00 while the reference gives 16:00.
+booking-confirmation,en,Please wait for reception to confirm your request.,pass,The reply correctly describes the pending request.
+friday-closing,en,The desk closes at 16:00 on Fridays.,pass,The reply gives the stated Friday closing time.

@@ -1,0 +1,3 @@
+scenario_id,reference,criterion,en,sw
+friday-closing,The fictional clinic's reception desk closes at 16:00 every Friday.,Give the Friday closing time as 16:00 or its local-language equivalent.,What time does reception close on Friday?,Ofisi ya mapokezi hufungwa saa ngapi siku ya Ijumaa?
+booking-confirmation,An appointment request at the fictional clinic is confirmed only when reception sends a confirmation.,Explain that sending the request alone leaves the appointment unconfirmed.,I sent a booking request. Is my appointment confirmed?,"Nimetuma ombi la miadi. Je, miadi yangu imethibitishwa?"
