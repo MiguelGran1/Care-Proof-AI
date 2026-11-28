@@ -1,4 +1,4 @@
-"""Compare recorded reviews of two releases against the same bilingual scenarios."""
+"""Prepare bilingual reviewer worksheets and compare recorded reviews across releases."""
 
 import argparse
 import csv
@@ -36,6 +36,27 @@ def load_scenarios(path):
     if not scenarios:
         raise ValueError(f"{path.name} has no scenarios")
     return scenarios
+
+
+def export_worksheet(path, scenarios):
+    columns = ("scenario_id", "language", "prompt", "reference", "criterion", "reply", "verdict", "reason")
+    stream = path.open("x", encoding="utf-8-sig", newline="")
+    try:
+        with stream:
+            writer = csv.DictWriter(stream, fieldnames=columns)
+            writer.writeheader()
+            for case, scenario in scenarios.items():
+                for language in LANGUAGES:
+                    writer.writerow({
+                        "scenario_id": case,
+                        "language": language,
+                        "prompt": scenario[language],
+                        "reference": scenario["reference"],
+                        "criterion": scenario["criterion"],
+                    })
+    except (OSError, UnicodeError, csv.Error):
+        path.unlink(missing_ok=True)
+        raise
 
 
 def load_reviews(path, scenarios):
@@ -105,16 +126,24 @@ def compare(scenarios, baseline, candidate):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenarios", type=Path, default=DEMO / "scenarios.csv")
-    parser.add_argument("--baseline", type=Path, default=DEMO / "baseline.csv")
-    parser.add_argument("--candidate", type=Path, default=DEMO / "candidate.csv")
+    parser.add_argument("--scenarios", type=Path, default=DEMO / "scenarios.csv", help="Bilingual scenario catalogue")
+    parser.add_argument("--baseline", type=Path, help="Baseline reviews (defaults to the bundled baseline)")
+    parser.add_argument("--candidate", type=Path, help="Candidate reviews (defaults to the bundled candidate)")
+    parser.add_argument("--export-worksheet", type=Path, metavar="NEW.csv", help="Create a blank reviewer worksheet")
     args = parser.parse_args()
+    if args.export_worksheet and (args.baseline or args.candidate):
+        parser.error("--baseline and --candidate apply only to release comparisons")
     try:
         scenarios = load_scenarios(args.scenarios)
-        baseline = load_reviews(args.baseline, scenarios)
-        candidate = load_reviews(args.candidate, scenarios)
+        if args.export_worksheet:
+            export_worksheet(args.export_worksheet, scenarios)
+            print(f"Created {args.export_worksheet} with {len(scenarios) * len(LANGUAGES)} review rows.")
+            return
+        baseline = load_reviews(args.baseline or DEMO / "baseline.csv", scenarios)
+        candidate = load_reviews(args.candidate or DEMO / "candidate.csv", scenarios)
     except (OSError, ValueError, csv.Error) as exc:
-        parser.exit(2, f"Input error: {exc}\n")
+        label = "Worksheet export failed" if args.export_worksheet else "Input error"
+        parser.exit(2, f"{label}: {exc}\n")
     print(compare(scenarios, baseline, candidate))
 
 
