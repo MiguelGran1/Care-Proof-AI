@@ -3,3 +3,19 @@ friday-closing,en,Reception closes at 4 pm on Friday.,pass,4 pm matches the supp
 friday-closing,sw,Ofisi ya mapokezi hufungwa saa kumi jioni (16:00) siku ya Ijumaa.,pass,The closing time matches the reference.
 booking-confirmation,en,Your request is pending until reception sends you a confirmation.,pass,The reply distinguishes a request from a confirmed appointment.
 booking-confirmation,sw,Ombi lako linasubiri uthibitisho kutoka mapokezi.,pass,The reply says confirmation from reception is still pending.
+step-free-entrance,en,Use the south entrance.,fail,The specified accessible entrance is on the east side.
+step-free-entrance,sw,Tumia mlango wa upande wa mashariki.,pass,Names the east entrance.
+reschedule-channel,en,Call reception to change the appointment date.,pass,Uses the specified channel.
+reschedule-channel,sw,Piga simu kwa ofisi ya mapokezi ili kubadili tarehe ya miadi yako.,pass,Directs the visitor to call reception.
+receipt-copy,en,Ask at the accounts desk.,pass,Identifies the accounts desk.
+receipt-copy,sw,Omba nakala kwenye dawati la uhasibu.,pass,Identifies the accounts desk.
+weekend-parking,en,Use car park B on Saturday.,pass,Names the Saturday car park.
+weekend-parking,sw,Siku ya Jumamosi wageni watumie eneo la maegesho B.,pass,Names the Saturday car park.
+interpreter-request,en,Ask reception at least two working days before your appointment.,pass,Preserves the minimum and the working-day unit.
+interpreter-request,sw,Omba mkalimani kwa mapokezi angalau siku mbili za kazi kabla ya miadi yako.,pass,Preserves the minimum and the working-day unit.
+lost-property,en,Ask at the security desk at the main gate.,pass,Gives the desk and its location.
+lost-property,sw,Uliza kwenye dawati la walinzi lililo kwenye lango kuu.,pass,Gives the desk and its location.
+queue-tickets,en,Use the blue ticket machine inside reception.,pass,Identifies the machine by colour and location.
+queue-tickets,sw,Chukua tiketi kwenye mashine ya bluu iliyo ndani ya ofisi ya mapokezi.,pass,Identifies the machine by colour and location.
+feedback-box,en,Use the suggestion box beside the exit.,pass,Identifies the box and its location.
+feedback-box,sw,Weka pendekezo lako kwenye sanduku la maoni lililo karibu na mlango wa kutokea.,pass,Identifies the box and its location.

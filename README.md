@@ -12,7 +12,7 @@ python careproof.py
 
 On Windows, you can also use `py -3 careproof.py`. The command prints a Markdown report.
 
-The demo contains two fictional reception scenarios, each asked in both languages. Three of four answers pass in the candidate release. The Kiswahili answer about Friday closing time changes from **16:00** to **18:00**. The English answer stays correct. The report shows the original prompt, the reference, both replies, and the reason for the failed review.
+The demo contains ten fictional clinic-administration scenarios, each asked in both languages. Nineteen of the twenty candidate answers pass. The Kiswahili answer about Friday closing time changes from **16:00** to **18:00**. The English answer stays correct. The report shows the original prompt, the reference, both replies, and the reason for the failed review.
 
 All prompts, replies, and verdicts in the demo are synthetic. They illustrate the review workflow. Clinical review and testing a live chatbot are future milestones.
 
@@ -22,7 +22,7 @@ All prompts, replies, and verdicts in the demo are synthetic. They illustrate th
 python careproof.py --export-worksheet reviews.csv
 ```
 
-Open the UTF-8 CSV in a spreadsheet. The demo produces four rows, one for each scenario and language. Each row shows the question, reference fact, and passing criterion together. Choose a new output filename for each export so you can keep earlier reviews.
+Open the UTF-8 CSV in a spreadsheet. The demo produces twenty rows, one for each scenario and language. Each row shows the question, reference fact, and passing criterion together. Choose a new output filename for each export so you can keep earlier reviews.
 
 Save a copy for each release. Enter the observed answer in `reply`, mark `verdict` as `pass` or `fail`, and explain the decision in `reason`. Leave the verdict blank while a review is pending. Save the completed sheets as UTF-8 CSV with their original column headers.
 

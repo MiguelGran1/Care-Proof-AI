@@ -35,7 +35,7 @@ class ReviewerWorksheetTests(unittest.TestCase):
             candidate = Path(directory) / "candidate.csv"
             run_cli("--export-worksheet", baseline)
             rows = read_csv(baseline)
-            self.assertEqual(len(rows), 4)
+            self.assertEqual(len(rows), 20)
             self.assertEqual(tuple(rows[0]), (
                 "scenario_id", "language", "prompt", "reference", "criterion", "reply", "verdict", "reason",
             ))
@@ -63,8 +63,8 @@ class ReviewerWorksheetTests(unittest.TestCase):
             save_csv(candidate, rows)
 
             report = run_cli("--baseline", baseline, "--candidate", candidate).stdout
-            self.assertIn("| English | 1 | 0 | 1 | 1/2 | 0 |", report)
-            self.assertIn("| Kiswahili | 1 | 1 | 0 | 2/2 | 1 |", report)
+            self.assertIn("| English | 8 | 1 | 1 | 9/10 | 0 |", report)
+            self.assertIn("| Kiswahili | 9 | 1 | 0 | 10/10 | 1 |", report)
             self.assertIn(booking_sw["prompt"], report)
             self.assertIn(booking_sw["reason"], report)
 
